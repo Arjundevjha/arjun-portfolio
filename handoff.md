@@ -1,49 +1,54 @@
 # Session Handoff Document
 
 ## 1. Executive Summary
-- **Flagship Project Re-Architecture & Cryptography Elevation Completed**:
-  - **Star Project Promotion** ([`src/components/projects.tsx`](file:///Users/abc/Desktop/arjun-portfolio/src/components/projects.tsx)):
-    - Promoted **Cryptography Museum & Algorithmic Engine** to Project `01` (`featured: true`) under `SECURITY`.
-    - Repositioned **SL Symposium Chatbot** to Project `02` (`featured: false`) under `AI & ML` within the editorial project grid.
-    - Updated dynamic category filtering so the featured card displays under `ALL` and `SECURITY`, without duplicating cards in the grid below.
-  - **Interactive Architecture & 3D Museum Showcase Frame** ([`src/components/projects.tsx`](file:///Users/abc/Desktop/arjun-portfolio/src/components/projects.tsx)):
-    - Added an embedded tabbed showcase switcher right on the featured project card:
-      1. **Architecture Diagram Tab**: Renders the physical GitDiagram system architecture flowchart with AST mapping, zoom inspection modal, and direct links to live interactive GitDiagram.
-      2. **3D Museum Photos Tab**: Interactive photo slideshow cycling through 6 high-resolution 3D WebGL museum exhibits (Grand Entrance Rotunda & Statues, 3D Enigma Rotor Workbench, Modern RSA Vault Prime Rings, Classical Ciphers Wing, Historical Systems Wing, and 2D Blueprint Floorplan Map) with prev/next controls, index counter, and click-to-expand modal integration.
-    - **Video Removal**: Per user request ("remove the video"), all video components, inline HTML5 video players, video tour tabs, and video references were cleanly excised.
-  - **Enhanced Image Modal Component** ([`src/components/image-modal.tsx`](file:///Users/abc/Desktop/arjun-portfolio/src/components/image-modal.tsx)):
-    - Curatorial exhibit annotations (`captions?: string[]`) for all media items.
-    - Synchronized modal launch (`initialIndex?: number`) aligned with the active gallery slide.
-    - `unoptimized` remote CDN asset handling for fast loading and zero Vercel image quota strain.
-  - **Next.js CDN Configuration & Hygiene** ([`next.config.mjs`](file:///Users/abc/Desktop/arjun-portfolio/next.config.mjs)):
-    - Configured `images.remotePatterns` for `github.com`, `*.githubusercontent.com`, `release-assets.githubusercontent.com`, and `opengraph.githubassets.com`.
-    - Configured `outputFileTracingExcludes` to prevent static assets from bundling into serverless runtimes.
-  - **Dedicated Project Asset Organization**:
-    - Created dedicated media directory at [`public/projects/cryptography/`](file:///Users/abc/Desktop/arjun-portfolio/public/projects/cryptography/).
-    - Labeled user-provided diagram as `cryptography-architecture-diagram.png` (high-resolution GitDiagram architecture export).
-    - Preserved local folder in `.gitignore` to uphold the Zero Static Binary Asset Commits rule.
-    - Synchronized `cryptography-architecture-diagram.png` to GitHub Release [`v1.0.0-assets`](https://github.com/Arjundevjha/Cryptography/releases/tag/v1.0.0-assets) for global CDN delivery.
+- **Portfolio De-AI-ification & Craft Redesign Completed**:
+  - Successfully located and installed the **`pbakaus/impeccable@impeccable`** design craft skill.
+  - Queried **`context7`** documentation for modern Tailwind CSS typography, tracking, and custom palette variable integration.
+  - Ran `impeccable detect` to diagnose and eliminate AI-generated template antipatterns (`category: slop`, including `codex-grid-background`).
+  - Completely redesigned all UI surfaces from a generic "Cyberpunk HUD AI template" into an **Architectural Engineering Monograph** inspired by Swiss typography and technical minimalism:
+    - **Global Canvas & Tokens** ([`src/app/globals.css`](file:///Users/abc/Desktop/arjun-portfolio/src/app/globals.css), [`src/app/page.tsx`](file:///Users/abc/Desktop/arjun-portfolio/src/app/page.tsx)):
+      - Replaced flat `#08090A` and neon lime `#B7FF3C` with an architectural deep obsidian/charcoal palette (`#090B0F` canvas, `#0E121A` elevated cards, `#141824` components, `#1C2230` hairline borders).
+      - Replaced fluorescent neon glows with a restrained architectural emerald (`#10B981` / `158 75% 46%`) and warm titanium off-white text (`#EDEDEB`).
+      - Purged `.bg-grid-tech` gradient slop entirely.
+      - Styled custom native scrollbars, custom selection states, and tabular numerals.
+    - **Hero Section** ([`src/components/hero.tsx`](file:///Users/abc/Desktop/arjun-portfolio/src/components/hero.tsx)):
+      - Removed fake coordinate chips (`SYS_COORD`), artificial terminal eyebrows, and neon box-shadow halos.
+      - Introduced an authentic, grounded headline: *"Building agentic systems, applied cryptography, and systems software."*
+      - Replaced generic icon pill boxes with an editorial focus areas bar.
+    - **Academic Dossier** ([`src/components/currently.tsx`](file:///Users/abc/Desktop/arjun-portfolio/src/components/currently.tsx)):
+      - Removed section number `01` chip and `LIVE_STATUS: ACTIVE`.
+      - Replaced nested card boxes with an editorial 2-column academic dossier showcasing ASRJC PCME coursework and verified GCE O-Level distinction breakdown (Raw L1R5: 10, Nett L1R5: 8, 6 Distinctions).
+    - **Capabilities & Systems Matrix** ([`src/components/capabilities.tsx`](file:///Users/abc/Desktop/arjun-portfolio/src/components/capabilities.tsx)):
+      - Deconstructed the "4 identical cloned cards" antipattern into an architectural engineering systems matrix across Software & Systems, Artificial Intelligence, Cybersecurity & Cryptography, and Autonomous Robotics.
+    - **Flagship & Editorial Projects** ([`src/components/projects.tsx`](file:///Users/abc/Desktop/arjun-portfolio/src/components/projects.tsx)):
+      - Preserved the **Cryptography Museum & Algorithmic Engine** as the star featured showcase with its live GitDiagram architecture diagram and 6-slide 3D WebGL exhibits.
+      - Stripped robotic `01 // SECURITY & 3D WEBGL` and `03` section chips.
+      - Rebalanced the project cards with distinct status badges (e.g. amber-tinted for national CTF runner-up and SWIFT finalist).
+    - **Industry Experience** ([`src/components/experience.tsx`](file:///Users/abc/Desktop/arjun-portfolio/src/components/experience.tsx)):
+      - Elevated Baskit.app security pentesting and SL Symposium GenAI chatbot roles with verified deliverable checklists and pull-quote styling.
+    - **Achievements & Timeline** ([`src/components/journey.tsx`](file:///Users/abc/Desktop/arjun-portfolio/src/components/journey.tsx)):
+      - Clean timeline markers, refined year filters, and direct certificate modal preview triggers.
+    - **Navbar & Footer** ([`src/components/navbar.tsx`](file:///Users/abc/Desktop/arjun-portfolio/src/components/navbar.tsx), [`src/components/footer.tsx`](file:///Users/abc/Desktop/arjun-portfolio/src/components/footer.tsx)):
+      - Cleaned up blinking radar pings and pseudo-terminal labels, replaced with crisp wordmark and tactile channels.
 
 ---
 
 ## 2. Active State of Codebase
-- **Featured Project**: `Cryptography Museum & Algorithmic Engine` (`featured: true`, category: `SECURITY`).
-- **Showcase Capabilities**: Embedded GitDiagram physical architecture diagram tab, 6-slide 3D museum photo gallery tab with carousel controls, and full-screen modal inspection.
-- **Projects Grid**: `SL Symposium Chatbot` (02), `Sentinel Cyber Sports Day CTF` (03), `Full Stack Product Tool` (04), `MIT Machine Learning Practicals` (05), `Hawker Centre Finder` (06), `Mathematics & Algorithmic Archive` (07).
-- **TypeScript**: `npx tsc --noEmit` passing cleanly (0 errors).
-- **Build Status**: `npm run build` passing cleanly with 4/4 static routes generated.
-- **Pending Input**: Ready to ingest additional museum photos or project media as the user drops them into the project.
+- **Build Status**: `npm run build` passing cleanly with 4/4 static routes generated in ~1077ms.
+- **Type Checking**: Clean TypeScript compilation (`Finished TypeScript in 913.4ms`, 0 errors).
+- **Impeccable Verification**: `.agents/skills/impeccable/scripts/impeccable detect --json` returns `[]` (0 antipatterns across all UI components).
+- **Knowledge Graph**: Refreshed via `graphify . --code-only` (815 nodes, 2315 edges, 44 communities).
+- **Featured Flagship**: Cryptography Museum & Algorithmic Engine with interactive GitDiagram and 3D WebGL gallery modal.
 
 ---
 
 ## 3. Key Technical Decisions
-1. **Physical Architecture Visibility**: The actual GitDiagram AST architecture diagram is rendered directly inside the project card viewport, allowing visitors to immediately inspect system boundaries, FastAPI endpoints, Three.js canvas, and Python cipher engines.
-2. **Video Removal & Streamlined Dual-Mode Showcase**: Replaced initial video player with a streamlined two-mode switch (`Architecture Diagram` vs `3D Museum Photos`), keeping focus on high-clarity architectural artifacts and interactive WebGL renders.
-3. **External Global CDN Hosting**: Deployed all visual assets to GitHub release `v1.0.0-assets` on the Cryptography repository to avoid committing binary assets to Git history while keeping local copies in `public/projects/cryptography/` for organization.
+1. **Purging AI Slop in Favor of Architectural Restraint**: Rather than layering decorative sci-fi elements (hairline grids, coordinates, section indices, neon halos) to make the developer look technical, we let the verified accomplishments, math olympiad results, CTF medals, and live GitDiagram architecture speak for themselves.
+2. **Context7 & Impeccable Alignment**: Followed Context7 guidance on Tailwind letter-spacing and typography scales, coupled with Impeccable's strict craft floor (WCAG AAA contrast, restrained elevation, tabular numerals, zero nested cards, no kicker eyebrows).
+3. **External CDN Asset Integrity**: Retained GitHub Release `v1.0.0-assets` for all 3D museum images and architecture diagrams, keeping git commit payload lightweight while ensuring fast global asset delivery.
 
 ---
 
 ## 4. Immediate Next Steps
-- Receive any additional photos or diagrams from the user.
-- Label and organize new assets in [`public/projects/cryptography/`](file:///Users/abc/Desktop/arjun-portfolio/public/projects/cryptography/).
-- Upload to release CDN and integrate into the carousel and modal galleries.
+- Verify live browser appearance and visual flow with the user.
+- Add any new project demos or certificates to the repository as Arjun creates them.

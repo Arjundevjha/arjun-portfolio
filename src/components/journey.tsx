@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { motion } from "framer-motion"
-import { Trophy, Award, Target, Star, ChevronDown, ChevronUp, ImageIcon, ArrowUpRight } from "lucide-react"
+import { ImageIcon } from "lucide-react"
 import { ImageModal } from "@/components/image-modal"
 
 interface Milestone {
@@ -21,7 +21,7 @@ const timelineData: {
 }[] = [
     {
         year: "2026",
-        tag: "COMPETITIVE INFORMATICS & JC",
+        tag: "Competitive Informatics & JC",
         milestones: [
             {
                 year: "2026",
@@ -49,7 +49,7 @@ const timelineData: {
     },
     {
         year: "2025",
-        tag: "OLYMPIADS & ACADEMIC PEAK",
+        tag: "Olympiads & Academic Milestones",
         milestones: [
             {
                 year: "2025",
@@ -102,13 +102,13 @@ const timelineData: {
     },
     {
         year: "2024",
-        tag: "INTERNATIONAL ROBOTICS & LEADERSHIP",
+        tag: "International Robotics & Quantitative Math",
         milestones: [
             {
                 year: "2024",
-                title: "World Robot Games (WRG) International — Participation",
+                title: "World Robot Games (WRG) International — Top 16",
                 category: "Robotics",
-                description: "Autonomous robotics competition competing against international teams, achieving Top 16 in one of the competition events.",
+                description: "Autonomous robotics competition competing against international teams, achieving Top 16 in competition events.",
                 highlight: true,
                 images: ["/certificates/WRG-cert-participation.png"],
             },
@@ -154,7 +154,7 @@ const timelineData: {
     },
     {
         year: "2023",
-        tag: "NATIONAL ROBOTICS & FULL-STACK DEVELOPMENT",
+        tag: "National Robotics & Full-Stack Development",
         milestones: [
             {
                 year: "2023",
@@ -182,7 +182,7 @@ const timelineData: {
     },
     {
         year: "2022",
-        tag: "CYBERSECURITY CERTIFICATIONS & ROOTS",
+        tag: "Cybersecurity Certifications",
         milestones: [
             {
                 year: "2022",
@@ -223,29 +223,29 @@ export function Journey() {
             : timelineData.filter((t) => t.year === selectedYear)
 
     return (
-        <section id="achievements" className="py-16 sm:py-24 border-b border-[#1E222B]/60 scroll-mt-20 relative">
+        <section id="achievements" className="py-16 sm:py-24 border-t border-[#1C2230] scroll-mt-20">
             <div className="container px-4 mx-auto max-w-5xl">
                 {/* Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 sm:mb-12">
-                    <div className="flex items-center gap-2.5 sm:gap-3">
-                        <span className="font-mono text-xs text-primary font-bold px-2 py-0.5 rounded bg-primary/10 border border-primary/20">
-                            05
-                        </span>
-                        <h2 className="text-xl sm:text-3xl font-bold tracking-tight text-[#F2F2F0]">
-                            Achievements
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-14">
+                    <div>
+                        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#EDEDEB] mb-2">
+                            Achievements & Milestones
                         </h2>
+                        <p className="text-sm sm:text-base text-[#949BAC] max-w-xl">
+                            National informatics competitions, mathematical olympiads, cybersecurity CTFs, and autonomous robotics leagues.
+                        </p>
                     </div>
 
-                    {/* Quick Year Filters with Touch-Friendly Hitboxes */}
-                    <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#0F1115] border border-[#1E222B] overflow-x-auto no-scrollbar max-w-full">
+                    {/* Year Filter Pills */}
+                    <div className="flex items-center gap-1.5 p-1 rounded-full bg-[#0E121A] border border-[#1C2230] overflow-x-auto no-scrollbar max-w-full">
                         {["ALL", "2026", "2025", "2024", "2023", "2022"].map((yr) => (
                             <button
                                 key={yr}
                                 onClick={() => setSelectedYear(yr)}
-                                className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all shrink-0 min-h-[36px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                                className={`px-3 py-1 rounded-full text-xs font-medium transition-all shrink-0 min-h-[34px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 ${
                                     selectedYear === yr
-                                        ? "bg-primary text-[#08090A] font-bold shadow-sm"
-                                        : "text-[#8A8F98] hover:text-[#F2F2F0] hover:bg-white/5 active:bg-white/10"
+                                        ? "bg-white/[0.1] text-[#EDEDEB] border border-white/10 shadow-sm"
+                                        : "text-[#949BAC] hover:text-[#EDEDEB] hover:bg-white/[0.04]"
                                 }`}
                             >
                                 {yr}
@@ -254,31 +254,32 @@ export function Journey() {
                     </div>
                 </div>
 
-                {/* Timeline Flow with Centered Markers */}
-                <div className="space-y-10 sm:space-y-12 relative border-l border-[#1E222B] ml-3 sm:ml-6 pl-6 sm:pl-8">
+                {/* Timeline Flow */}
+                <div className="space-y-12 relative border-l border-[#1C2230] ml-3 sm:ml-4 pl-6 sm:pl-8">
                     {filteredTimeline.map((block, bIdx) => (
                         <motion.div
                             key={block.year}
-                            initial={{ opacity: 0, x: -15 }}
+                            initial={{ opacity: 0, x: -12 }}
                             whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true, amount: 0.05, margin: "0px 0px -40px 0px" }}
-                            transition={{ duration: 0.4, delay: bIdx * 0.1 }}
+                            viewport={{ once: true, amount: 0.1 }}
+                            transition={{ duration: 0.35, delay: bIdx * 0.08 }}
                             className="relative"
                         >
-                            {/* Mathematically Centered Marker */}
-                            <div className="absolute -left-6 sm:-left-8 -translate-x-1/2 top-1 h-5 w-5 sm:h-6 sm:w-6 rounded-full bg-[#08090A] border-2 border-primary flex items-center justify-center shadow-[0_0_12px_rgba(183,255,60,0.4)]">
-                                <div className="h-1.5 w-1.5 rounded-full bg-primary" />
-                            </div>
+                            {/* Timeline Node */}
+                            <div className="absolute -left-6 sm:-left-8 -translate-x-1/2 top-1 h-3.5 w-3.5 rounded-full bg-[#090B0F] border-2 border-emerald-500" />
 
                             {/* Year Header */}
-                            <div className="mb-4 sm:mb-6">
-                                <h3 className="text-xl sm:text-3xl font-mono font-black text-[#F2F2F0]">
+                            <div className="mb-5">
+                                <span className="text-2xl sm:text-3xl font-bold text-[#EDEDEB] mr-3">
                                     {block.year}
-                                </h3>
+                                </span>
+                                <span className="text-xs text-[#6B7280]">
+                                    {block.tag}
+                                </span>
                             </div>
 
-                            {/* Milestones in this year */}
-                            <div className="grid sm:grid-cols-2 gap-3 sm:gap-4">
+                            {/* Milestones Grid */}
+                            <div className="grid sm:grid-cols-2 gap-4">
                                 {block.milestones.map((item, mIdx) => {
                                     const hasCert = item.images && item.images.length > 0
                                     return (
@@ -294,30 +295,30 @@ export function Journey() {
                                                 }
                                             }}
                                             onClick={() => hasCert && handleViewCert(item)}
-                                            className={`bg-[#0F1115] border border-[#1E222B] p-4 sm:p-5 rounded-xl flex flex-col justify-between transition-all text-left ${
+                                            className={`bg-[#0E121A] border border-[#1C2230] p-5 rounded-xl flex flex-col justify-between transition-all text-left ${
                                                 hasCert
-                                                    ? "cursor-pointer hover:border-primary/50 hover:bg-[#14171F] active:bg-[#14171F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary group"
+                                                    ? "cursor-pointer hover:border-white/20 hover:bg-[#121620] active:bg-[#121620] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 group"
                                                     : ""
-                                            } ${item.highlight ? "ring-1 ring-primary/20" : ""}`}
+                                            } ${item.highlight ? "border-emerald-500/30" : ""}`}
                                         >
                                             <div>
-                                                <div className="flex items-center justify-between gap-2 mb-2 flex-wrap xs:flex-nowrap">
-                                                    <span className="font-mono text-[10px] text-[#7E8492] uppercase">
+                                                <div className="flex items-center justify-between gap-2 mb-2">
+                                                    <span className="text-[11px] text-[#6B7280] uppercase tracking-wider">
                                                         {item.category}
                                                     </span>
                                                     {hasCert && (
-                                                        <span className="font-mono text-[10px] text-primary group-hover:underline flex items-center gap-1 shrink-0">
+                                                        <span className="text-xs text-emerald-400 group-hover:text-emerald-300 font-medium flex items-center gap-1 shrink-0">
                                                             <ImageIcon className="w-3 h-3" />
-                                                            <span>VERIFY CERT ↗</span>
+                                                            <span>Verify Credential ↗</span>
                                                         </span>
                                                     )}
                                                 </div>
 
-                                                <h4 className="text-sm sm:text-base font-bold text-[#F2F2F0] group-hover:text-primary transition-colors mb-1.5 sm:mb-2">
+                                                <h4 className="text-sm sm:text-base font-bold text-[#EDEDEB] group-hover:text-white transition-colors mb-1.5">
                                                     {item.title}
                                                 </h4>
 
-                                                <p className="text-xs text-[#8A8F98] leading-relaxed">
+                                                <p className="text-xs text-[#949BAC] leading-relaxed">
                                                     {item.description}
                                                 </p>
                                             </div>

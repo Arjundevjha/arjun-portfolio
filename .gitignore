@@ -36,3 +36,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# graphify and tools
+graphify-out/
+.impeccable/
+.agents/
+skills-lock.json

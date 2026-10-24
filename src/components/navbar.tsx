@@ -3,12 +3,13 @@
 import * as React from "react"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
-import { Menu, X, ArrowUpRight, Terminal, ChevronRight } from "lucide-react"
+import { Menu, X, ArrowUpRight, ChevronRight } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 
 const navItems = [
-    { name: "Home", href: "#home" },
-    { name: "Skills", href: "#skills" },
+    { name: "About", href: "#about" },
+    { name: "Academic", href: "#academic" },
+    { name: "Capabilities", href: "#capabilities" },
     { name: "Projects", href: "#projects" },
     { name: "Experience", href: "#experience" },
     { name: "Achievements", href: "#achievements" },
@@ -16,13 +17,13 @@ const navItems = [
 ]
 
 export function Navbar() {
-    const [activeSegment, setActiveSegment] = React.useState("home")
+    const [activeSegment, setActiveSegment] = React.useState("about")
     const [isScrolled, setIsScrolled] = React.useState(false)
     const [mobileOpen, setMobileOpen] = React.useState(false)
     const isClickScrolling = React.useRef(false)
     const scrollTimeoutRef = React.useRef<NodeJS.Timeout | null>(null)
 
-    // Clear legacy hash and ensure reloads always start at top of home page
+    // Clear legacy hash and ensure reloads always start at top of page
     React.useEffect(() => {
         if (typeof window !== "undefined") {
             if ("scrollRestoration" in window.history) {
@@ -41,7 +42,6 @@ export function Navbar() {
         const targetId = href.replace("#", "")
         const element = document.getElementById(targetId)
         if (element) {
-            // Lock scroll-spy listener during smooth panning to prevent highlight flickering
             isClickScrolling.current = true
             setActiveSegment(targetId)
             if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current)
@@ -58,7 +58,7 @@ export function Navbar() {
         e.preventDefault()
         setMobileOpen(false)
         isClickScrolling.current = true
-        setActiveSegment("home")
+        setActiveSegment("about")
         if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current)
 
         window.scrollTo({ top: 0, behavior: "smooth" })
@@ -83,9 +83,8 @@ export function Navbar() {
         let ticking = false
 
         const updateActiveSection = () => {
-            setIsScrolled(window.scrollY > 30)
+            setIsScrolled(window.scrollY > 24)
 
-            // If user clicked a navigation link, let the target lock stay active
             if (isClickScrolling.current) {
                 ticking = false
                 return
@@ -94,21 +93,19 @@ export function Navbar() {
             const scrollPosition = window.innerHeight + window.scrollY
             const documentHeight = document.documentElement.scrollHeight
             
-            // Check if at the bottom of the page
             if (scrollPosition >= documentHeight - 70) {
                 setActiveSegment("contact")
                 ticking = false
                 return
             }
 
-            // Check if at the top of the page
-            if (window.scrollY < 150) {
-                setActiveSegment("home")
+            if (window.scrollY < 120) {
+                setActiveSegment("about")
                 ticking = false
                 return
             }
 
-            const navOffset = 90 // Space occupied by floating navbar
+            const navOffset = 90
             const viewportHeight = window.innerHeight
 
             let maxCoverage = 0
@@ -162,39 +159,35 @@ export function Navbar() {
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.2 }}
                         onClick={() => setMobileOpen(false)}
-                        className="fixed inset-0 bg-[#08090A]/85 backdrop-blur-md z-40 md:hidden pointer-events-auto"
+                        className="fixed inset-0 bg-[#090B0F]/80 backdrop-blur-md z-40 md:hidden pointer-events-auto"
                         aria-hidden="true"
                     />
                 )}
             </AnimatePresence>
 
-            <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-3 sm:px-4 pt-3 sm:pt-4 pointer-events-none">
+            <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 pt-3 sm:pt-4 pointer-events-none">
                 <div
                     className={cn(
-                        "w-full max-w-5xl transition-all duration-300 pointer-events-auto flex items-center justify-between px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full border",
+                        "w-full max-w-5xl transition-all duration-300 pointer-events-auto flex items-center justify-between px-4 sm:px-6 py-2.5 rounded-full border",
                         isScrolled
-                            ? "bg-[#08090A]/90 backdrop-blur-md border-[#1E222B] shadow-[0_8px_32px_rgba(0,0,0,0.6)]"
-                            : "bg-[#08090A]/50 backdrop-blur-sm border-white/10"
+                            ? "bg-[#0E121A]/85 backdrop-blur-xl border-[#1C2230] shadow-[0_12px_36px_rgba(0,0,0,0.55)]"
+                            : "bg-[#0E121A]/50 backdrop-blur-md border-white/[0.08]"
                     )}
                 >
                     {/* Logo & Identity */}
                     <Link
-                        href="#home"
+                        href="#about"
                         onClick={handleLogoClick}
-                        className="flex items-center gap-2 group font-mono text-sm tracking-tight text-[#F2F2F0] hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg py-1"
+                        className="flex items-center gap-2 group text-sm tracking-tight text-[#EDEDEB] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 rounded-lg py-0.5"
                     >
-                        <span className="flex h-2 w-2 relative">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-                        </span>
-                        <span className="font-bold tracking-wider text-xs sm:text-sm">ARJUN</span>
-                        <span className="hidden xs:inline-block text-[10px] font-mono text-[#8A8F98] bg-[#14171F] px-2 py-0.5 rounded border border-[#1E222B]">
-                            JC1 · LAB
+                        <span className="font-semibold tracking-tight text-sm text-[#EDEDEB]">Arjun Dev Jha</span>
+                        <span className="hidden sm:inline-block text-[11px] text-[#949BAC] pl-1 font-normal">
+                            · ASRJC Singapore
                         </span>
                     </Link>
 
                     {/* Desktop Nav Items */}
-                    <nav className="hidden md:flex items-center gap-1 sm:gap-2">
+                    <nav className="hidden md:flex items-center gap-1 sm:gap-1.5">
                         {navItems.map((item) => {
                             const isActive = activeSegment === item.href.substring(1)
                             return (
@@ -203,10 +196,10 @@ export function Navbar() {
                                     href={item.href}
                                     onClick={(e) => handleNavClick(e, item.href)}
                                     className={cn(
-                                        "px-3 py-1 text-xs font-mono tracking-wide rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                                        "px-3 py-1 text-xs tracking-tight rounded-full transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50",
                                         isActive
-                                            ? "text-primary bg-primary/10 font-semibold border border-primary/20"
-                                            : "text-[#8A8F98] hover:text-[#F2F2F0] hover:bg-white/5"
+                                            ? "text-[#EDEDEB] bg-white/[0.08] font-medium border border-white/[0.12] shadow-sm"
+                                            : "text-[#949BAC] hover:text-[#EDEDEB] hover:bg-white/[0.04]"
                                     )}
                                 >
                                     {item.name}
@@ -215,42 +208,41 @@ export function Navbar() {
                         })}
                     </nav>
 
-                    {/* Right Action (Desktop) */}
+                    {/* Right Action */}
                     <div className="hidden sm:flex items-center gap-3">
                         <Link
                             href="https://github.com/Arjundevjha"
                             target="_blank"
-                            className="inline-flex items-center gap-1 text-xs font-mono text-[#8A8F98] hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg py-1 px-2"
+                            className="inline-flex items-center gap-1 text-xs text-[#949BAC] hover:text-[#EDEDEB] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 rounded-lg py-1 px-2 hover:bg-white/[0.04]"
                         >
                             <span>GitHub</span>
-                            <ArrowUpRight className="w-3 h-3" />
+                            <ArrowUpRight className="w-3.5 h-3.5 text-[#6B7280]" />
                         </Link>
                     </div>
 
                     {/* Mobile Menu Button (44px min tap area) */}
                     <button
                         onClick={() => setMobileOpen(!mobileOpen)}
-                        className="md:hidden h-10 w-10 flex items-center justify-center rounded-full text-[#8A8F98] hover:text-[#F2F2F0] hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        className="md:hidden h-10 w-10 flex items-center justify-center rounded-full text-[#949BAC] hover:text-[#EDEDEB] hover:bg-white/[0.06] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50"
                         aria-label="Toggle navigation menu"
                         aria-expanded={mobileOpen}
                     >
-                        {mobileOpen ? <X className="w-5 h-5 text-primary" /> : <Menu className="w-5 h-5" />}
+                        {mobileOpen ? <X className="w-5 h-5 text-[#EDEDEB]" /> : <Menu className="w-5 h-5" />}
                     </button>
                 </div>
 
-                {/* Mobile Animated Dropdown Drawer */}
+                {/* Mobile Dropdown Drawer */}
                 <AnimatePresence>
                     {mobileOpen && (
                         <motion.div
-                            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+                            initial={{ opacity: 0, y: -8, scale: 0.98 }}
                             animate={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, y: -12, scale: 0.98 }}
-                            transition={{ duration: 0.22, ease: "easeOut" }}
-                            className="md:hidden absolute top-[68px] left-3 right-3 sm:left-4 sm:right-4 bg-[#0F1115]/95 backdrop-blur-2xl border border-[#1E222B] rounded-2xl p-3 sm:p-4 shadow-[0_20px_50px_rgba(0,0,0,0.85)] pointer-events-auto flex flex-col gap-1 z-50 max-h-[calc(100dvh-5.5rem)] overflow-y-auto"
+                            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                            transition={{ duration: 0.18, ease: "easeOut" }}
+                            className="md:hidden absolute top-[64px] left-4 right-4 bg-[#0E121A]/95 backdrop-blur-2xl border border-[#1C2230] rounded-2xl p-3 shadow-[0_20px_50px_rgba(0,0,0,0.85)] pointer-events-auto flex flex-col gap-1 z-50 max-h-[calc(100dvh-5.5rem)] overflow-y-auto"
                         >
-                            <div className="px-3 py-1.5 font-mono text-[10px] text-[#7E8492] uppercase tracking-widest border-b border-[#1E222B]/60 mb-1 flex items-center justify-between">
-                                <span>PORTFOLIO DIRECTORY</span>
-                                <span className="text-primary">v2.0</span>
+                            <div className="px-3 py-1 text-[11px] text-[#6B7280] uppercase tracking-wider border-b border-[#1C2230] mb-1">
+                                Navigation
                             </div>
 
                             {navItems.map((item) => {
@@ -261,42 +253,33 @@ export function Navbar() {
                                         href={item.href}
                                         onClick={(e) => handleNavClick(e, item.href)}
                                         className={cn(
-                                            "min-h-[44px] px-3.5 py-2.5 text-sm font-mono rounded-xl transition-all flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                                            "min-h-[44px] px-3.5 py-2.5 text-sm rounded-xl transition-all flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50",
                                             isActive
-                                                ? "bg-primary/10 text-primary font-semibold border border-primary/30 shadow-sm"
-                                                : "text-[#8A8F98] hover:text-[#F2F2F0] hover:bg-white/5 active:bg-white/10"
+                                                ? "bg-white/[0.08] text-[#EDEDEB] font-medium border border-white/[0.12]"
+                                                : "text-[#949BAC] hover:text-[#EDEDEB] hover:bg-white/[0.04]"
                                         )}
                                     >
-                                        <div className="flex items-center gap-2.5">
-                                            <span className={cn(
-                                                "w-1.5 h-1.5 rounded-full transition-colors",
-                                                isActive ? "bg-primary" : "bg-[#1E222B]"
-                                            )} />
-                                            <span>{item.name}</span>
-                                        </div>
+                                        <span>{item.name}</span>
                                         {isActive ? (
-                                            <span className="text-[10px] text-primary font-bold px-2 py-0.5 rounded bg-primary/10 border border-primary/20">
-                                                ACTIVE
+                                            <span className="text-[10px] text-emerald-400 font-medium px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">
+                                                Active
                                             </span>
                                         ) : (
-                                            <ChevronRight className="w-4 h-4 text-[#7E8492]" />
+                                            <ChevronRight className="w-4 h-4 text-[#6B7280]" />
                                         )}
                                     </Link>
                                 )
                             })}
 
-                            <div className="pt-2 mt-1 border-t border-[#1E222B] flex items-center justify-between px-1">
+                            <div className="pt-2 mt-1 border-t border-[#1C2230] px-1">
                                 <Link
                                     href="https://github.com/Arjundevjha"
                                     target="_blank"
                                     onClick={() => setMobileOpen(false)}
-                                    className="min-h-[40px] text-xs font-mono text-[#8A8F98] hover:text-primary flex items-center gap-2 py-1 px-2.5 rounded-lg hover:bg-white/5 transition-colors w-full justify-between"
+                                    className="min-h-[42px] text-xs text-[#949BAC] hover:text-[#EDEDEB] flex items-center justify-between py-1 px-2.5 rounded-lg hover:bg-white/[0.04] transition-colors w-full"
                                 >
-                                    <div className="flex items-center gap-2">
-                                        <Terminal className="w-3.5 h-3.5 text-primary" />
-                                        <span>github.com/Arjundevjha</span>
-                                    </div>
-                                    <ArrowUpRight className="w-3.5 h-3.5 text-primary" />
+                                    <span>github.com/Arjundevjha</span>
+                                    <ArrowUpRight className="w-3.5 h-3.5 text-[#6B7280]" />
                                 </Link>
                             </div>
                         </motion.div>
@@ -306,4 +289,3 @@ export function Navbar() {
         </>
     )
 }
-

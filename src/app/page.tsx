@@ -9,7 +9,7 @@ import { Footer } from "@/components/footer"
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#08090A] text-[#F2F2F0] selection:bg-primary/30 selection:text-primary font-sans antialiased">
+    <main className="min-h-screen bg-[#090B0F] text-[#EDEDEB] font-sans antialiased">
       <Navbar />
       <Hero />
       <Currently />

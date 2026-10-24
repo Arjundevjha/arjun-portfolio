@@ -5,7 +5,7 @@ import { Building2, Calendar, ShieldCheck, BrainCircuit, CheckCircle, Quote } fr
 
 const experiences = [
     {
-        date: "05.2025",
+        date: "May 2025",
         role: "AI Application Developer",
         organization: "Analytics Resource",
         icon: BrainCircuit,
@@ -13,24 +13,24 @@ const experiences = [
         scope: "Engineered and deployed a full-stack conversational AI agent for high-traffic school symposium event enquiry workflows in partnership with teammate Aarav Rastogi.",
         stack: ["React", "Google Gemini API", "Node.js", "Express", "Production Deployment"],
         outcomes: [
-            "Full codebase audited and approved by Director Neena Bhalla",
-            "Deployed to live production handling real-time participant queries",
-            "Zero-downtime event lifecycle support",
+            "Codebase audited and approved by Director Neena Bhalla",
+            "Deployed to live production handling concurrent attendee queries",
+            "Zero-downtime lifecycle across all symposium sessions",
         ],
         reference: "Reference: Neena Bhalla, Director",
     },
     {
-        date: "03.2023",
+        date: "March 2023",
         role: "Security Pentesting Researcher",
         organization: "Baskit.app",
         icon: ShieldCheck,
         headline: "E-Commerce Web Penetration Assessment",
         scope: "Performed comprehensive black-box and grey-box security penetration testing across web application endpoints, session tokens, and input validation layers.",
-        stack: ["Web Pentesting", "Vulnerability Assessment", "Payload Testing", "OWASP"],
+        stack: ["Web Pentesting", "Vulnerability Assessment", "Payload Testing", "OWASP Top 10"],
         outcomes: [
-            "Discovered critical input boundary vulnerabilities",
-            "Authored full technical remediation audit report",
-            "Provided actionable engineering patch recommendations",
+            "Discovered and documented critical input boundary vulnerabilities",
+            "Authored full technical remediation security audit report",
+            "Delivered actionable engineering patch recommendations to founder",
         ],
         reference: "Reference: Yann B. Schuermans, Founder",
     },
@@ -38,74 +38,68 @@ const experiences = [
 
 export function Experience() {
     return (
-        <section id="experience" className="py-16 sm:py-24 border-b border-[#1E222B]/60 scroll-mt-20 relative">
+        <section id="experience" className="py-16 sm:py-24 border-t border-[#1C2230] scroll-mt-20">
             <div className="container px-4 mx-auto max-w-5xl">
                 {/* Section Header */}
-                <div className="flex items-center justify-between mb-8 sm:mb-12">
-                    <div className="flex items-center gap-2.5 sm:gap-3">
-                        <span className="font-mono text-xs text-primary font-bold px-2 py-0.5 rounded bg-primary/10 border border-primary/20">
-                            04
-                        </span>
-                        <h2 className="text-xl sm:text-3xl font-bold tracking-tight text-[#F2F2F0]">
-                            Industry Experience
-                        </h2>
-                    </div>
-                    <span className="hidden sm:inline font-mono text-xs text-[#7E8492]">
-                        INDUSTRY // VERIFIED ROLES
-                    </span>
+                <div className="mb-10 sm:mb-14">
+                    <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#EDEDEB] mb-2">
+                        Industry Experience
+                    </h2>
+                    <p className="text-sm sm:text-base text-[#949BAC] max-w-2xl">
+                        Applied cybersecurity penetration assessments and production conversational AI systems engineered for real-world clients.
+                    </p>
                 </div>
 
                 {/* Experience Cards Grid */}
-                <div className="grid md:grid-cols-2 gap-4 sm:gap-6 mb-8 sm:mb-12">
+                <div className="grid md:grid-cols-2 gap-6 sm:gap-8 mb-10 sm:mb-12">
                     {experiences.map((item, idx) => {
                         const Icon = item.icon
                         return (
                             <motion.div
                                 key={idx}
-                                initial={{ opacity: 0, y: 15 }}
+                                initial={{ opacity: 0, y: 14 }}
                                 whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, amount: 0.05, margin: "0px 0px -40px 0px" }}
-                                transition={{ duration: 0.4, delay: idx * 0.1 }}
-                                className="bg-[#0F1115] border border-[#1E222B] hover:border-primary/40 rounded-2xl p-5 sm:p-8 flex flex-col justify-between transition-colors group"
+                                viewport={{ once: true, amount: 0.1 }}
+                                transition={{ duration: 0.35, delay: idx * 0.1 }}
+                                className="bg-[#0E121A] border border-[#1C2230] hover:border-white/20 rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors group"
                             >
-                                <div className="space-y-3.5 sm:space-y-4">
-                                    <div className="flex items-center justify-between gap-2 flex-wrap xs:flex-nowrap">
+                                <div className="space-y-4">
+                                    <div className="flex items-center justify-between gap-2">
                                         <div className="flex items-center gap-2">
-                                            <div className="p-2 rounded-lg bg-[#14171F] border border-[#1E222B] text-primary shrink-0">
-                                                <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                                            <div className="p-2 rounded-lg bg-[#141824] border border-[#1C2230] text-emerald-400">
+                                                <Icon className="w-5 h-5" />
                                             </div>
-                                            <div>
-                                                <span className="font-mono text-xs text-[#8A8F98] flex items-center gap-1">
-                                                    <Building2 className="w-3.5 h-3.5 text-primary shrink-0" />
-                                                    <span>{item.organization}</span>
-                                                </span>
-                                            </div>
+                                            <span className="text-sm font-semibold text-[#EDEDEB] flex items-center gap-1.5">
+                                                <Building2 className="w-4 h-4 text-[#6B7280]" />
+                                                <span>{item.organization}</span>
+                                            </span>
                                         </div>
-                                        <span className="font-mono text-[11px] sm:text-xs text-[#8A8F98] bg-[#14171F] px-2.5 py-1 rounded-md border border-[#1E222B] flex items-center gap-1 shrink-0">
-                                            <Calendar className="w-3 h-3 text-primary shrink-0" />
+
+                                        <span className="text-xs text-[#949BAC] bg-[#141824] px-2.5 py-1 rounded-full border border-[#1C2230] flex items-center gap-1">
+                                            <Calendar className="w-3.5 h-3.5 text-[#6B7280]" />
                                             <span>{item.date}</span>
                                         </span>
                                     </div>
 
                                     <div>
-                                        <div className="font-mono text-[10px] text-primary uppercase tracking-wider mb-1 font-bold">
-                                            ROLE: {item.role}
+                                        <div className="text-xs font-medium text-emerald-400 mb-1">
+                                            {item.role}
                                         </div>
-                                        <h3 className="text-lg sm:text-xl font-bold text-[#F2F2F0] group-hover:text-primary transition-colors">
+                                        <h3 className="text-xl font-bold text-[#EDEDEB] group-hover:text-white transition-colors">
                                             {item.headline}
                                         </h3>
                                     </div>
 
-                                    <p className="text-xs sm:text-sm text-[#8A8F98] leading-relaxed">
+                                    <p className="text-xs sm:text-sm text-[#949BAC] leading-relaxed">
                                         {item.scope}
                                     </p>
 
                                     {/* Stack */}
-                                    <div className="flex flex-wrap gap-1.5 pt-1 sm:pt-2">
+                                    <div className="flex flex-wrap gap-1.5 pt-1">
                                         {item.stack.map((s) => (
                                             <span
                                                 key={s}
-                                                className="px-2 py-0.5 rounded bg-[#14171F] border border-[#1E222B] text-[11px] font-mono text-[#8A8F98]"
+                                                className="px-2.5 py-0.5 rounded-md bg-[#141824] border border-[#1C2230] text-xs text-[#949BAC]"
                                             >
                                                 {s}
                                             </span>
@@ -113,23 +107,23 @@ export function Experience() {
                                     </div>
 
                                     {/* Outcomes */}
-                                    <div className="space-y-1.5 pt-2">
-                                        <div className="font-mono text-[10px] text-[#7E8492] uppercase tracking-wider">
-                                            Key Outcomes & Deliverables:
+                                    <div className="space-y-2 pt-2">
+                                        <div className="text-xs font-semibold text-[#6B7280] uppercase tracking-wider">
+                                            Key Deliverables:
                                         </div>
                                         {item.outcomes.map((outcome, oIdx) => (
                                             <div
                                                 key={oIdx}
-                                                className="flex items-start gap-2 text-xs text-[#F2F2F0]/85 font-mono"
+                                                className="flex items-start gap-2 text-xs text-[#EDEDEB]/90"
                                             >
-                                                <CheckCircle className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+                                                <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                                                 <span>{outcome}</span>
                                             </div>
                                         ))}
                                     </div>
                                 </div>
 
-                                <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-[#1E222B]/60 font-mono text-[11px] sm:text-xs text-[#8A8F98]">
+                                <div className="mt-6 pt-4 border-t border-[#1C2230] text-xs text-[#6B7280]">
                                     {item.reference}
                                 </div>
                             </motion.div>
@@ -137,17 +131,15 @@ export function Experience() {
                     })}
                 </div>
 
-                {/* Integrated Mentor Feedback Quote */}
-                <div className="bg-[#0F1115]/60 border border-[#1E222B] rounded-2xl p-5 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-6">
-                    <div className="flex items-start gap-3 sm:gap-4">
-                        <Quote className="w-6 h-6 sm:w-8 sm:h-8 text-primary shrink-0 mt-1 opacity-80" />
-                        <div>
-                            <blockquote className="text-xs sm:text-base text-[#F2F2F0] italic font-medium leading-relaxed mb-2">
-                                &quot;Keen to acquire new knowledge, does not hesitate to seek clarification. Possesses great depth of mathematical & technical thinking which he proactively shares with peers.&quot;
-                            </blockquote>
-                            <div className="font-mono text-[11px] sm:text-xs text-[#8A8F98]">
-                                — Secondary School Academic & CCA Mentors Feedback (2022–2025)
-                            </div>
+                {/* Mentor Feedback Pull-Quote */}
+                <div className="bg-[#0E121A] border border-[#1C2230] rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center gap-5">
+                    <Quote className="w-8 h-8 text-emerald-400/80 shrink-0 mt-1" />
+                    <div>
+                        <blockquote className="text-sm sm:text-base text-[#EDEDEB] italic leading-relaxed mb-2 font-normal">
+                            &quot;Keen to acquire new knowledge, does not hesitate to seek clarification. Possesses great depth of mathematical & technical thinking which he proactively shares with peers.&quot;
+                        </blockquote>
+                        <div className="text-xs text-[#949BAC]">
+                            — Secondary School Academic & CCA Mentors Feedback (2022–2025)
                         </div>
                     </div>
                 </div>
