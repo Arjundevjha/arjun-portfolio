@@ -20,7 +20,8 @@
 .DS_Store
 *.pem
 diagram.png
-/public/projects/
+/public/projects/*
+!/public/projects/*.svg
 
 # debug
 npm-debug.log*

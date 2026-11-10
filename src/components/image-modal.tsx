@@ -17,12 +17,15 @@ interface ImageModalProps {
 export function ImageModal({ images, title, isOpen, onClose, captions, initialIndex = 0 }: ImageModalProps) {
     const [currentIndex, setCurrentIndex] = useState(initialIndex)
     const [touchStartX, setTouchStartX] = useState<number | null>(null)
+    const [wasOpen, setWasOpen] = useState(isOpen)
 
-    useEffect(() => {
+    // Reset to the requested slide when the modal transitions from closed to open.
+    if (isOpen !== wasOpen) {
+        setWasOpen(isOpen)
         if (isOpen) {
             setCurrentIndex(initialIndex)
         }
-    }, [isOpen, initialIndex])
+    }
 
     const handlePrev = useCallback(() => {
         setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1))
@@ -89,6 +92,9 @@ export function ImageModal({ images, title, isOpen, onClose, captions, initialIn
                         animate={{ scale: 1, opacity: 1 }}
                         exit={{ scale: 0.97, opacity: 0 }}
                         transition={{ duration: 0.18, ease: "easeOut" }}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={`${title} — artifact viewer`}
                         className="relative max-w-4xl w-full max-h-[94vh] sm:max-h-[90vh] bg-[#0E121A] border border-[#1C2230] rounded-2xl p-4 sm:p-6 flex flex-col items-center shadow-[0_24px_64px_rgba(0,0,0,0.85)] z-10"
                         onClick={(e) => e.stopPropagation()}
                     >

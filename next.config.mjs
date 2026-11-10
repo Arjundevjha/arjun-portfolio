@@ -25,6 +25,20 @@ const nextConfig = {
       'public/certificates/**/*',
     ],
   },
+  async headers() {
+    return [
+      {
+        source: '/resume.pdf',
+        headers: [
+          { key: 'Content-Type', value: 'application/pdf' },
+          {
+            key: 'Content-Disposition',
+            value: 'inline; filename="Arjun-Dev-Jha-Resume.pdf"',
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

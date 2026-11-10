@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Github, Linkedin, Mail, ArrowUpRight, Copy, Check } from "lucide-react"
+import { Github, Linkedin, Mail, ArrowUpRight, Copy, Check, FileText } from "lucide-react"
 import Link from "next/link"
 
 export function Footer() {
@@ -23,21 +23,34 @@ export function Footer() {
                         <div className="flex items-center gap-2">
                             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
                             <span className="text-xs text-[#949BAC] font-medium">
-                                Open to Collaboration & Research
+                                Open to AI engineering internships
                             </span>
                         </div>
 
                         <h2 className="text-3xl xs:text-4xl sm:text-5xl font-bold text-[#EDEDEB] tracking-tight">
                             Let&apos;s build something <br />
-                            <span className="text-emerald-400">extraordinary.</span>
+                            <span className="text-emerald-400">that ships.</span>
                         </h2>
 
                         <p className="text-sm sm:text-base text-[#949BAC] leading-relaxed">
-                            Always eager to collaborate on competitive programming, AI agentic pipelines, security audits, or full-stack software systems.
+                            Read the one-page summary first, then dig into the deployed systems. Happy to talk cryptography, backend architecture, or AI pipelines.
                         </p>
 
                         {/* Direct Channels Grid */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <Link
+                                href="/resume.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="sm:col-span-2 min-h-[46px] inline-flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/15 border border-emerald-500/25 hover:border-emerald-500/40 text-[#EDEDEB] text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50"
+                            >
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                    <FileText className="w-4 h-4 text-emerald-400 shrink-0" />
+                                    <span>View Resume (PDF) — opens in a new tab</span>
+                                </div>
+                                <ArrowUpRight className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                            </Link>
+
                             <a
                                 href={`mailto:${email}`}
                                 className="min-h-[46px] inline-flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-[#141824] hover:bg-[#1A2030] active:bg-[#1A2030] border border-[#1C2230] hover:border-white/20 text-[#EDEDEB] text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50"

@@ -3,18 +3,18 @@
 import * as React from "react"
 import Link from "next/link"
 import { cn } from "@/lib/utils"
-import { Menu, X, ArrowUpRight, ChevronRight } from "lucide-react"
+import { Menu, X, ArrowUpRight, ChevronRight, FileText } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 
 const navItems = [
-    { name: "About", href: "#about" },
-    { name: "Academic", href: "#academic" },
-    { name: "Capabilities", href: "#capabilities" },
-    { name: "Projects", href: "#projects" },
+    { name: "Work", href: "#projects" },
+    { name: "Stack", href: "#capabilities" },
     { name: "Experience", href: "#experience" },
     { name: "Achievements", href: "#achievements" },
     { name: "Contact", href: "#contact" },
 ]
+
+const RESUME_HREF = "/resume.pdf"
 
 export function Navbar() {
     const [activeSegment, setActiveSegment] = React.useState("about")
@@ -182,7 +182,7 @@ export function Navbar() {
                     >
                         <span className="font-semibold tracking-tight text-sm text-[#EDEDEB]">Arjun Dev Jha</span>
                         <span className="hidden sm:inline-block text-[11px] text-[#949BAC] pl-1 font-normal">
-                            · ASRJC Singapore
+                            · AI Engineer
                         </span>
                     </Link>
 
@@ -195,6 +195,7 @@ export function Navbar() {
                                     key={item.href}
                                     href={item.href}
                                     onClick={(e) => handleNavClick(e, item.href)}
+                                    aria-current={isActive ? "true" : undefined}
                                     className={cn(
                                         "px-3 py-1 text-xs tracking-tight rounded-full transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50",
                                         isActive
@@ -209,10 +210,20 @@ export function Navbar() {
                     </nav>
 
                     {/* Right Action */}
-                    <div className="hidden sm:flex items-center gap-3">
+                    <div className="hidden sm:flex items-center gap-2">
+                        <Link
+                            href={RESUME_HREF}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#EDEDEB] bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.12] rounded-full px-3 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 min-h-[32px]"
+                        >
+                            <FileText className="w-3.5 h-3.5 text-emerald-400" />
+                            <span>Resume (PDF)</span>
+                        </Link>
                         <Link
                             href="https://github.com/Arjundevjha"
                             target="_blank"
+                            rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 text-xs text-[#949BAC] hover:text-[#EDEDEB] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 rounded-lg py-1 px-2 hover:bg-white/[0.04]"
                         >
                             <span>GitHub</span>
@@ -252,6 +263,7 @@ export function Navbar() {
                                         key={item.href}
                                         href={item.href}
                                         onClick={(e) => handleNavClick(e, item.href)}
+                                        aria-current={isActive ? "true" : undefined}
                                         className={cn(
                                             "min-h-[44px] px-3.5 py-2.5 text-sm rounded-xl transition-all flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50",
                                             isActive
@@ -271,10 +283,24 @@ export function Navbar() {
                                 )
                             })}
 
-                            <div className="pt-2 mt-1 border-t border-[#1C2230] px-1">
+                            <div className="pt-2 mt-1 border-t border-[#1C2230] px-1 flex flex-col gap-1">
+                                <Link
+                                    href={RESUME_HREF}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={() => setMobileOpen(false)}
+                                    className="min-h-[44px] text-sm font-medium text-[#EDEDEB] bg-white/[0.08] border border-white/[0.12] flex items-center justify-between py-2 px-3 rounded-lg hover:bg-white/[0.12] transition-colors w-full"
+                                >
+                                    <span className="flex items-center gap-2">
+                                        <FileText className="w-4 h-4 text-emerald-400" />
+                                        <span>View Resume (PDF)</span>
+                                    </span>
+                                    <ArrowUpRight className="w-3.5 h-3.5 text-[#949BAC]" />
+                                </Link>
                                 <Link
                                     href="https://github.com/Arjundevjha"
                                     target="_blank"
+                                    rel="noopener noreferrer"
                                     onClick={() => setMobileOpen(false)}
                                     className="min-h-[42px] text-xs text-[#949BAC] hover:text-[#EDEDEB] flex items-center justify-between py-1 px-2.5 rounded-lg hover:bg-white/[0.04] transition-colors w-full"
                                 >
