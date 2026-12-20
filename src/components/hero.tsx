@@ -28,7 +28,6 @@ export function Hero() {
                     className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-6"
                 >
                     <span className="flex h-2 w-2 relative">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60"></span>
                         <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                     </span>
                     <span className="text-xs text-[#949BAC] tracking-tight">
@@ -119,16 +118,6 @@ export function Hero() {
                         <span>Explore Flagship Work</span>
                         <ArrowDown className="w-4 h-4 text-[#949BAC]" />
                     </button>
-
-                    <Link
-                        href="https://github.com/Arjundevjha"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#0E121A] hover:bg-[#151A24] border border-[#1C2230] hover:border-white/20 text-[#EDEDEB] text-sm font-medium transition-all duration-150 min-h-[46px]"
-                    >
-                        <span>GitHub Archive</span>
-                        <ArrowUpRight className="w-4 h-4 text-[#949BAC]" />
-                    </Link>
                 </motion.div>
 
                 {/* Proof Strip */}

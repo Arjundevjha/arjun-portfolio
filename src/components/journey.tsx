@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { motion } from "framer-motion"
-import { ImageIcon } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { ImageModal } from "@/components/image-modal"
 
 interface Milestone {
@@ -33,14 +33,14 @@ const timelineData: {
             },
             {
                 year: "2026",
-                title: "National Olympiad in Informatics (NOI) — Participation",
+                title: "National Olympiad in Informatics (NOI), Participation",
                 category: "Competitive Programming",
                 description: "National algorithmic programming competition solving advanced graph theory and dynamic programming challenges. Certificate of Participation.",
                 images: ["/certificates/NOI-2026-cert-participation.png"],
             },
             {
                 year: "2026",
-                title: "Canadian Computing Competition (CCC) — Participation",
+                title: "Canadian Computing Competition (CCC), Participation",
                 category: "Informatics",
                 description: "International competition administered by the University of Waterloo. Certificate of Participation.",
                 images: ["/certificates/CCC-2026-cert-participation.png"],
@@ -69,7 +69,7 @@ const timelineData: {
             },
             {
                 year: "2025",
-                title: "Singapore Junior Chemistry Olympiad (SJChO) — Participation",
+                title: "Singapore Junior Chemistry Olympiad (SJChO), Participation",
                 category: "Natural Sciences",
                 description: "Advanced theory and experimental problem solving. Certificate of Participation.",
                 images: ["/certificates/Singapore-Junior-Chemistry-Olympiad-participation-2025.png"],
@@ -106,9 +106,9 @@ const timelineData: {
         milestones: [
             {
                 year: "2024",
-                title: "World Robot Games (WRG) International — Top 16",
+                title: "World Robot Games (WRG) International, Top 16",
                 category: "Robotics",
-                description: "Autonomous robotics competition competing against international teams, achieving Top 16 in competition events.",
+                description: "Placed Top 16 against international teams in autonomous robotics events.",
                 highlight: true,
                 images: ["/certificates/WRG-cert-participation.png"],
             },
@@ -127,7 +127,7 @@ const timelineData: {
             },
             {
                 year: "2024",
-                title: "3D Printing Drone Airframe Competition — Participation",
+                title: "3D Printing Drone Airframe Competition, Participation",
                 category: "CAD & Prototyping",
                 description: "Custom CAD aerodynamic drone housing fabrication. Certificate of Participation.",
                 images: ["/certificates/3D Printing Drone Airfrae competition-cert-participation.png"],
@@ -136,14 +136,14 @@ const timelineData: {
                 year: "2024",
                 title: "Talent Development Programme in Mathematics (Barclays Bank)",
                 category: "Quantitative Math",
-                description: "Selected for the Nellie Mitchell Talent Development Programme in Mathematics from St. Hilda's Secondary School, participating in the Barclays Bank financial mathematics and quantitative thinking program.",
+                description: "Selected from St. Hilda's Secondary School for the Nellie Mitchell Talent Development Programme in Mathematics, hosted with Barclays Bank on financial mathematics and quantitative thinking.",
                 images: [
                     "/certificates/Nellie-Mittchell-talent-development-programme-mathematics-barclays-bank-2024.png",
                 ],
             },
             {
                 year: "2024",
-                title: "Singapore Mathematical Olympiad (SMO) Senior — Participation",
+                title: "Singapore Mathematical Olympiad (SMO) Senior, Participation",
                 category: "Mathematics",
                 description: "Competed in the national Singapore Mathematical Olympiad (SMO) Senior category. Certificate of Participation.",
                 images: [
@@ -308,8 +308,8 @@ export function Journey() {
                                                     </span>
                                                     {hasCert && (
                                                         <span className="text-xs text-emerald-400 group-hover:text-emerald-300 font-medium flex items-center gap-1 shrink-0">
-                                                            <ImageIcon className="w-3 h-3" />
-                                                            <span>Verify Credential ↗</span>
+                                                            <span>Certificate</span>
+                                                            <ArrowUpRight className="w-3 h-3" />
                                                         </span>
                                                     )}
                                                 </div>

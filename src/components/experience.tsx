@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Building2, Calendar, ShieldCheck, BrainCircuit, CheckCircle, Quote } from "lucide-react"
+import { ShieldCheck, BrainCircuit, CheckCircle, Quote } from "lucide-react"
 
 const experiences = [
     {
@@ -10,11 +10,11 @@ const experiences = [
         organization: "Analytics Resource",
         icon: BrainCircuit,
         headline: "Production GenAI Event Chatbot",
-        scope: "Engineered and deployed a full-stack conversational AI agent for high-traffic school symposium event enquiry workflows in partnership with teammate Aarav Rastogi.",
+        scope: "Built and deployed a full-stack conversational AI agent for school symposium attendee enquiries with teammate Aarav Rastogi.",
         stack: ["React", "Google Gemini API", "Node.js", "Express", "Production Deployment"],
         outcomes: [
             "Codebase audited and approved by Director Neena Bhalla",
-            "Deployed to live production handling concurrent attendee queries",
+            "Deployed to production to handle concurrent attendee queries",
             "Zero-downtime lifecycle across all symposium sessions",
         ],
         reference: "Reference: Neena Bhalla, Director",
@@ -25,12 +25,12 @@ const experiences = [
         organization: "Baskit.app",
         icon: ShieldCheck,
         headline: "E-Commerce Web Penetration Assessment",
-        scope: "Performed comprehensive black-box and grey-box security penetration testing across web application endpoints, session tokens, and input validation layers.",
+        scope: "Ran black-box and grey-box penetration tests across web application endpoints, session tokens, and input validation layers.",
         stack: ["Web Pentesting", "Vulnerability Assessment", "Payload Testing", "OWASP Top 10"],
         outcomes: [
             "Discovered and documented critical input boundary vulnerabilities",
-            "Authored full technical remediation security audit report",
-            "Delivered actionable engineering patch recommendations to founder",
+            "Wrote the technical security audit and remediation report",
+            "Delivered patch recommendations to the founder",
         ],
         reference: "Reference: Yann B. Schuermans, Founder",
     },
@@ -46,7 +46,7 @@ export function Experience() {
                         Industry Experience
                     </h2>
                     <p className="text-sm sm:text-base text-[#949BAC] max-w-2xl">
-                        Applied cybersecurity penetration assessments and production conversational AI systems engineered for real-world clients.
+                        Penetration assessments and production AI systems built for external clients.
                     </p>
                 </div>
 
@@ -69,15 +69,13 @@ export function Experience() {
                                             <div className="p-2 rounded-lg bg-[#141824] border border-[#1C2230] text-emerald-400">
                                                 <Icon className="w-5 h-5" />
                                             </div>
-                                            <span className="text-sm font-semibold text-[#EDEDEB] flex items-center gap-1.5">
-                                                <Building2 className="w-4 h-4 text-[#6B7280]" />
-                                                <span>{item.organization}</span>
+                                            <span className="text-sm font-semibold text-[#EDEDEB]">
+                                                {item.organization}
                                             </span>
                                         </div>
 
-                                        <span className="text-xs text-[#949BAC] bg-[#141824] px-2.5 py-1 rounded-full border border-[#1C2230] flex items-center gap-1">
-                                            <Calendar className="w-3.5 h-3.5 text-[#6B7280]" />
-                                            <span>{item.date}</span>
+                                        <span className="text-xs text-[#949BAC] bg-[#141824] px-2.5 py-1 rounded-full border border-[#1C2230]">
+                                            {item.date}
                                         </span>
                                     </div>
 
@@ -109,7 +107,7 @@ export function Experience() {
                                     {/* Outcomes */}
                                     <div className="space-y-2 pt-2">
                                         <div className="text-xs font-semibold text-[#6B7280] uppercase tracking-wider">
-                                            Key Deliverables:
+                                            Deliverables
                                         </div>
                                         {item.outcomes.map((outcome, oIdx) => (
                                             <div
@@ -139,7 +137,7 @@ export function Experience() {
                             &quot;Keen to acquire new knowledge, does not hesitate to seek clarification. Possesses great depth of mathematical & technical thinking which he proactively shares with peers.&quot;
                         </blockquote>
                         <div className="text-xs text-[#949BAC]">
-                            — Secondary School Academic & CCA Mentors Feedback (2022–2025)
+                            Secondary school academic and CCA mentors, 2022 to 2025
                         </div>
                     </div>
                 </div>

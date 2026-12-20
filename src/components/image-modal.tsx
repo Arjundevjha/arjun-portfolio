@@ -94,7 +94,7 @@ export function ImageModal({ images, title, isOpen, onClose, captions, initialIn
                         transition={{ duration: 0.18, ease: "easeOut" }}
                         role="dialog"
                         aria-modal="true"
-                        aria-label={`${title} — artifact viewer`}
+                        aria-label={`${title}, artifact viewer`}
                         className="relative max-w-4xl w-full max-h-[94vh] sm:max-h-[90vh] bg-[#0E121A] border border-[#1C2230] rounded-2xl p-4 sm:p-6 flex flex-col items-center shadow-[0_24px_64px_rgba(0,0,0,0.85)] z-10"
                         onClick={(e) => e.stopPropagation()}
                     >

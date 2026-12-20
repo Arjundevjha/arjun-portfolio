@@ -24,7 +24,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://arjun-dev-jha-portfolio.vercel.app"),
   title: "Arjun Dev Jha | AI Engineer",
-  description: "Arjun Dev Jha — AI engineer in Singapore building agentic AI systems, applied cryptography, and production web software. Live demos, source code, and resume.",
+  description: "Arjun Dev Jha is an AI engineer in Singapore building agentic AI systems, applied cryptography, and production web software. Live demos, source code, and resume.",
   keywords: [
     "Arjun Dev Jha",
     "AI Engineer",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Arjun Dev Jha | AI Engineer",
-    description: "AI engineer in Singapore. Deployed AI systems, cryptography, and production web software — with live demos and source.",
+    description: "AI engineer in Singapore. Deployed AI systems, cryptography, and production web software, with live demos and source.",
     type: "website",
     locale: "en_SG",
     siteName: "Arjun Dev Jha Portfolio",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Arjun Dev Jha | AI Engineer",
-    description: "AI engineer in Singapore. Deployed AI systems, cryptography, and production web software — with live demos and source.",
+    description: "AI engineer in Singapore. Deployed AI systems, cryptography, and production web software, with live demos and source.",
   },
   robots: {
     index: true,

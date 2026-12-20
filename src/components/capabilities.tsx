@@ -22,7 +22,7 @@ const capabilities = [
     {
         title: "Security & Cryptography",
         icon: Shield,
-        summary: "Authorised application testing, CTF operations, and cipher implementations written from the primitives up — AES, RSA, and the classical systems.",
+        summary: "Authorised application testing, CTF operations, and cipher implementations written from scratch, covering AES, RSA, and classical systems.",
         technologies: [
             "Web App Pentesting",
             "OWASP Top 10",
