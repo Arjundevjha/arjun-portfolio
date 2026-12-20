@@ -21,7 +21,7 @@ export function Footer() {
                 <div className="bg-[#0E121A] border border-[#1C2230] rounded-2xl sm:rounded-3xl p-7 sm:p-10 md:p-14">
                     <div className="max-w-2xl space-y-6">
                         <div className="flex items-center gap-2">
-                            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span className="h-2 w-2 rounded-full bg-emerald-500"></span>
                             <span className="text-xs text-[#949BAC] font-medium">
                                 Open to AI engineering internships
                             </span>
@@ -33,7 +33,7 @@ export function Footer() {
                         </h2>
 
                         <p className="text-sm sm:text-base text-[#949BAC] leading-relaxed">
-                            Read the one-page summary first, then dig into the deployed systems. Happy to talk cryptography, backend architecture, or AI pipelines.
+                            Read the resume first, then inspect the deployed systems. Happy to talk cryptography, backend architecture, or AI pipelines.
                         </p>
 
                         {/* Direct Channels Grid */}
@@ -46,7 +46,7 @@ export function Footer() {
                             >
                                 <div className="flex items-center gap-2.5 min-w-0">
                                     <FileText className="w-4 h-4 text-emerald-400 shrink-0" />
-                                    <span>View Resume (PDF) — opens in a new tab</span>
+                                    <span>View Resume (PDF)</span>
                                 </div>
                                 <ArrowUpRight className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                             </Link>
@@ -102,7 +102,7 @@ export function Footer() {
                             Arjun Dev Jha · Anderson Serangoon Junior College (ASRJC) · Singapore
                         </div>
                         <div>
-                            Portfolio Monograph · {new Date().getFullYear()}
+                            {new Date().getFullYear()}
                         </div>
                     </div>
                 </div>

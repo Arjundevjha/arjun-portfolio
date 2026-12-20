@@ -106,14 +106,14 @@ export function ContributionGraph() {
 
             {status === "error" ? (
                 <p className="text-xs text-[#6B7280]">
-                    Contribution feed is unreachable right now —{" "}
+                    Contribution feed is unreachable right now.{" "}
                     <Link
                         href={PROFILE_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-[#949BAC] hover:text-[#EDEDEB] underline decoration-[#3A4254] underline-offset-2 transition-colors"
                     >
-                        view the graph on GitHub
+                        View the graph on GitHub
                     </Link>
                     .
                 </p>

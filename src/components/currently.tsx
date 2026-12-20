@@ -7,13 +7,13 @@ const programmes = [
     {
         icon: Microscope,
         title: "NUS Science Research Programme",
-        meta: "Dept. of Computer Science · 2026 – Present",
+        meta: "Dept. of Computer Science · 2026 to present",
         detail: "Selected for faculty-guided enrichment research on generative AI models.",
     },
     {
         icon: ShieldCheck,
         title: "DIS Sentinel Programme",
-        meta: "Digital & Intelligence Service · 2026 – Present",
+        meta: "Digital & Intelligence Service · 2026 to present",
         detail: "Member cohort in cyber defence, CTF operations, and applied security fundamentals.",
     },
     {
@@ -58,7 +58,7 @@ export function Currently() {
                             Anderson Serangoon Junior College
                         </h3>
                         <p className="text-xs text-[#949BAC] mb-6 tabular-nums">
-                            GCE A-Level Candidate · 2026 – 2027
+                            GCE A-Level Candidate · 2026 to 2027
                         </p>
 
                         <div className="mt-auto">
