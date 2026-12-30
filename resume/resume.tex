@@ -1,0 +1,191 @@
+%-------------------------
+% Resume in Latex (Jake's Resume template)
+% Author : Arjun Dev Jha
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\footskip}{4.1pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.55in}
+\addtolength{\evensidemargin}{-0.55in}
+\addtolength{\textwidth}{1.1in}
+\addtolength{\topmargin}{-0.6in}
+\addtolength{\textheight}{1.2in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generated PDF is machine readable / ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Arjun Dev Jha} \\ \vspace{2pt}
+    \small Singapore $|$
+    \href{mailto:arjundevjha111@gmail.com}{\underline{arjundevjha111@gmail.com}} $|$
+    \href{https://www.linkedin.com/in/arjun-dev-jha/}{\underline{linkedin.com/in/arjun-dev-jha}} $|$
+    \href{https://github.com/Arjundevjha}{\underline{github.com/Arjundevjha}} $|$
+    \href{https://arjun-dev-jha-portfolio.vercel.app}{\underline{arjun-dev-jha-portfolio.vercel.app}}
+\end{center}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Anderson Serangoon Junior College}{Singapore}
+      {GCE A-Level Candidate (H2 Mathematics, Physics, Chemistry, Economics)}{Feb 2026 -- Nov 2027}
+    \resumeSubheading
+      {St. Hilda's Secondary School}{Singapore}
+      {GCE O-Level; Infocomm \& Robotics Club Executive Committee}{Jan 2022 -- Dec 2025}
+  \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {DSO National Laboratories}{7 Dec 2026 -- 18 Dec 2026}
+      {Intern}{Singapore}
+      \resumeItemListStart
+        \resumeItem{Completed a 2-week engineering internship focused on a vulnerability scanning AI workflow project.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {NUS Science Research Programme (SRP)}{2026 -- Present}
+      {Student Researcher, Dept. of Computer Science}{Singapore}
+      \resumeItemListStart
+        \resumeItem{Selected for faculty-guided enrichment computing research investigating generative AI models.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Digital and Intelligence Service (DIS)}{2026 -- Present}
+      {Member, DIS Sentinel Programme}{Singapore}
+      \resumeItemListStart
+        \resumeItem{Trained in cyber defence, web exploitation, cryptography, and forensics; placed 2nd Runner-Up (3rd nationally) in the Sentinel Cyber Sports Day CTF Challenge 2026.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Analytics Resource}{May 2025}
+      {AI Application Developer}{Singapore}
+      \resumeItemListStart
+        \resumeItem{Built and deployed a production React, Node.js, and Google Gemini API chatbot handling concurrent symposium attendee enquiries with zero downtime; codebase audited and approved by Director Neena Bhalla.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Baskit.app}{Mar 2023}
+      {Security Pentesting Researcher (Freelance)}{Remote}
+      \resumeItemListStart
+        \resumeItem{Conducted black-box and grey-box web penetration testing across endpoints, session tokens, and input validation layers; authored a vulnerability remediation report delivered directly to the founder.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{Cryptography Museum \& Cipher Engine} $|$ \emph{Next.js, Three.js, FastAPI, Python}}{\href{https://cryptography-delta.vercel.app}{\underline{Live}} $|$ \href{https://github.com/Arjundevjha/Cryptography}{\underline{GitHub}}}
+          \resumeItemListStart
+            \resumeItem{Built an interactive 2D/3D WebGL museum teaching classical through modern cryptography, paired with a FastAPI service and a zero-dependency Python cipher engine implementing AES, RSA, Enigma, and classical ciphers.}
+            \resumeItem{Maintained a 10.00/10 Pylint score across the cipher engine with zero external cryptographic dependencies.}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{PaperForge} $|$ \emph{TypeScript, Next.js, Supabase, PostgreSQL, Drizzle ORM}}{\href{https://paperforge-omega.vercel.app}{\underline{Live}} $|$ \href{https://github.com/Arjundevjha/PaperForge}{\underline{GitHub}}}
+          \resumeItemListStart
+            \resumeItem{Engineered an A-Level examination question-bank and worksheet foundry indexing 1,000 curated questions across 16 junior colleges with automated 1:1 question-to-mark-scheme pairing and print-ready A4 output.}
+            \resumeItem{Implemented deterministic deduplication combining SHA-256 source hashing, normalized text similarity, and diagram hashing alongside a human-in-the-loop review queue.}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{PDF-to-Mindmap} $|$ \emph{React, FastAPI, PyMuPDF, Tesseract OCR, Groq, KaTeX}}{\href{https://pdf-to-mindmap.vercel.app}{\underline{Live}} $|$ \href{https://github.com/Arjundevjha/pdf-to-mindmap}{\underline{GitHub}}}
+          \resumeItemListStart
+            \resumeItem{Developed a 3-stage LLM research tool transforming dense academic PDFs into navigable 2D/3D focus trees with parallel Tesseract OCR fallback for scanned pages, Groq model-pool routing, and on-demand active-recall quizzes.}
+            \resumeItem{Built a LaTeX sanitization layer ensuring only valid mathematical expressions reach KaTeX.}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-----------HONORS & ACHIEVEMENTS-----------
+\section{Honors \& Achievements}
+  \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+      \textbf{Cybersecurity \& CTFs}{: Sentinel Cyber Sports Day CTF Challenge 2026 -- 2nd Runner-Up (DIS / MINDEF); IIT Jodhpur Cyber Samurai \& Cyber Guru Certifications.} \\
+      \textbf{Mathematics \& Informatics}{: Singapore Mathematical Olympiad (SMO) Senior Bronze (2025) \& Junior Honourable Mention (2023); Singapore Informatics League Bronze (2025); NOI \& Canadian Computing Competition (CCC) Participant (2026).} \\
+      \textbf{Robotics \& Engineering}{: World Robot Games International Top 16 (2024); NRC CoderZ Top 8 National Team (2023); SWIFT Explorer App Development Finalist (2024).}
+    }}
+  \end{itemize}
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Python, TypeScript, JavaScript, C / C++, SQL, Bash / Shell} \\
+     \textbf{Frameworks \& AI}{: Next.js, React, FastAPI, Node.js, Express, Three.js, Drizzle ORM, Google Gemini API, Groq API} \\
+     \textbf{Security \& Systems}{: Web App Pentesting, OWASP Top 10, Cryptography (AES/RSA), Forensics, PostgreSQL, Supabase} \\
+     \textbf{Developer Tools}{: Linux CLI, Git, GitHub, CI/CD Workflows, REST APIs, Pytest, Virtual Machines}
+    }}
+ \end{itemize}
+
+\end{document}

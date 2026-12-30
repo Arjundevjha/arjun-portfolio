@@ -7,9 +7,10 @@ import { Menu, X, ArrowUpRight, ChevronRight, FileText } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 
 const navItems = [
-    { name: "Work", href: "#projects" },
-    { name: "Stack", href: "#capabilities" },
+    { name: "Academic", href: "#academic" },
     { name: "Experience", href: "#experience" },
+    { name: "Projects", href: "#projects" },
+    { name: "Stack", href: "#capabilities" },
     { name: "Achievements", href: "#achievements" },
     { name: "Contact", href: "#contact" },
 ]

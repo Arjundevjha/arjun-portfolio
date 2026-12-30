@@ -1,23 +1,19 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { GraduationCap, BookOpen, Microscope, ShieldCheck, Sparkles } from "lucide-react"
 
 const programmes = [
     {
-        icon: Microscope,
         title: "NUS Science Research Programme",
         meta: "Dept. of Computer Science · 2026 to present",
         detail: "Selected for faculty-guided enrichment research on generative AI models.",
     },
     {
-        icon: ShieldCheck,
         title: "DIS Sentinel Programme",
         meta: "Digital & Intelligence Service · 2026 to present",
         detail: "Member cohort in cyber defence, CTF operations, and applied security fundamentals.",
     },
     {
-        icon: Sparkles,
         title: "Applied Research Focus",
         meta: "Ongoing",
         detail: "Cryptographic engine design, LLM routing pipelines, and web application security testing.",
@@ -51,20 +47,21 @@ export function Currently() {
                             <span className="text-xs font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
                                 Current
                             </span>
-                            <GraduationCap className="w-5 h-5 text-[#949BAC]" />
+                            <span className="text-xs text-[#6B7280] tabular-nums">
+                                2026 – 2027
+                            </span>
                         </div>
 
                         <h3 className="text-xl font-bold text-[#EDEDEB] mb-1">
                             Anderson Serangoon Junior College
                         </h3>
-                        <p className="text-xs text-[#949BAC] mb-6 tabular-nums">
-                            GCE A-Level Candidate · 2026 to 2027
+                        <p className="text-xs text-[#949BAC] mb-6">
+                            GCE A-Level Candidate
                         </p>
 
                         <div className="mt-auto">
-                            <div className="text-xs font-semibold uppercase tracking-wider text-[#949BAC] mb-2.5 flex items-center gap-1.5">
-                                <BookOpen className="w-3.5 h-3.5 text-emerald-400" />
-                                <span>PCME Combination</span>
+                            <div className="text-xs font-semibold uppercase tracking-wider text-[#949BAC] mb-2.5">
+                                PCME Combination
                             </div>
                             <div className="flex flex-wrap gap-2 text-xs">
                                 {["H2 Mathematics", "H2 Physics", "H2 Chemistry", "H2 Economics"].map((subject) => (
@@ -92,27 +89,21 @@ export function Currently() {
                         </div>
 
                         <div className="divide-y divide-[#1C2230]">
-                            {programmes.map((item) => {
-                                const Icon = item.icon
-                                return (
-                                    <div key={item.title} className="flex items-start gap-3.5 py-4 first:pt-0 last:pb-0">
-                                        <div className="p-2 rounded-lg bg-[#141824] border border-[#1C2230] text-emerald-400 shrink-0">
-                                            <Icon className="w-4 h-4" />
+                            {programmes.map((item) => (
+                                <div key={item.title} className="py-4 first:pt-0 last:pb-0">
+                                    <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                                        <div className="text-sm font-semibold text-[#EDEDEB] leading-snug">
+                                            {item.title}
                                         </div>
-                                        <div className="min-w-0">
-                                            <div className="text-sm font-semibold text-[#EDEDEB] leading-snug">
-                                                {item.title}
-                                            </div>
-                                            <div className="text-[11px] text-[#6B7280] mt-0.5 tabular-nums">
-                                                {item.meta}
-                                            </div>
-                                            <p className="text-xs text-[#949BAC] leading-relaxed mt-1.5">
-                                                {item.detail}
-                                            </p>
+                                        <div className="text-[11px] text-[#6B7280] tabular-nums shrink-0">
+                                            {item.meta}
                                         </div>
                                     </div>
-                                )
-                            })}
+                                    <p className="text-xs text-[#949BAC] leading-relaxed mt-1.5">
+                                        {item.detail}
+                                    </p>
+                                </div>
+                            ))}
                         </div>
                     </motion.div>
                 </div>
