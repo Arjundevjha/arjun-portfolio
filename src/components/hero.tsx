@@ -12,7 +12,7 @@ const focusAreas = [
 ]
 
 const proofMetrics = [
-    { value: "3", label: "live deployed web systems" },
+    { value: "3", label: "flagship open-source systems" },
     { value: "2nd", label: "national CTF runner-up (DIS/MINDEF)" },
 ]
 
@@ -70,7 +70,7 @@ export function Hero() {
                     transition={{ duration: 0.45, delay: 0.2 }}
                     className="text-base sm:text-lg md:text-xl text-[#949BAC] max-w-2xl leading-relaxed mb-6 sm:mb-7"
                 >
-                    I build AI systems that ship. Recent work includes a 1,000-question A-Level examination platform, an AI research tool that turns long papers into navigable mindmaps, and a deployed 3D cryptography museum.
+                    I build AI systems that ship. Recent work includes a 1,000-question A-Level examination platform, a 300-module zero-dependency Python mathematics library, and a deployed 3D cryptography museum.
                 </motion.p>
 
                 {/* Focus Areas Bar */}

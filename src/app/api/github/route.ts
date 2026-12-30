@@ -3,11 +3,11 @@ import { NextResponse } from "next/server"
 const GITHUB_USERNAME = "Arjundevjha"
 const CONTRIBUTIONS_ENDPOINT = `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=last`
 
-export const revalidate = 3600
+export const revalidate = 300
 
 export async function GET() {
     try {
-        const response = await fetch(CONTRIBUTIONS_ENDPOINT, { next: { revalidate: 3600 } })
+        const response = await fetch(CONTRIBUTIONS_ENDPOINT, { next: { revalidate: 300 } })
         if (!response.ok) throw new Error(`Upstream responded ${response.status}`)
 
         const payload = await response.json()
@@ -20,7 +20,7 @@ export async function GET() {
                 total: Number(payload?.total?.lastYear) || 0,
                 contributions,
             },
-            { headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" } },
+            { headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600" } },
         )
     } catch {
         return NextResponse.json({ error: "GitHub activity unavailable" }, { status: 503 })

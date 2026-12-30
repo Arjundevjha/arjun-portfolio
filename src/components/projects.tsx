@@ -30,7 +30,7 @@ interface Project {
     architecture: string
     hurdle: string
     metrics: { value: string; label: string }[]
-    liveUrl: string
+    liveUrl?: string
     repoUrl: string
     repoName: string
     diagramUrl?: string
@@ -39,6 +39,7 @@ interface Project {
         alt: string
         caption: string
     }
+    workflowTitle?: string
     workflow?: { title: string; detail: string }[]
     tags: string[]
     images?: string[]
@@ -137,41 +138,41 @@ const projects: Project[] = [
     },
     {
         id: "03",
-        title: "PDF-to-Mindmap",
-        eyebrow: "Research Tooling · FastAPI · React",
-        badge: "Live · Research tool",
+        title: "Math-Supreme",
+        eyebrow: "Python Library · Computational Math · Zero Deps",
+        badge: "Open Source · 300 modules",
         badgeColor: "emerald",
         summary:
-            "A research tool for reading long-form academic documents. It turns papers, textbooks, and reports into navigable mindmaps with on-demand quizzes and 2D/3D graph rendering.",
+            "A zero-dependency Python library implementing 300 mathematical algorithms across 11 domains, from number theory and linear algebra to numerical methods and optimization.",
         problem:
-            "Research reading breaks down across 40-page papers. The argument gets buried in dense prose, and working memory drops it before the next section. This tool restructures a document into a progressive, single-branch focus tree for literature review and close reading.",
+            "Standard math libraries hide the mechanics behind compiled C bindings. Math-Supreme implements every algorithm from first principles in pure Python so each method is inspectable, composable, and testable without third-party runtimes.",
         architecture:
-            "React and Vite frontend on React Flow, FastAPI backend with PyMuPDF and parallel Tesseract OCR, Groq model-pool routing for rate-limit resilience, and Supabase for cloud sync with local-first fallback.",
+            "Modular Python package (Math/) organized into 11 domain subpackages with shared numeric utilities, zero runtime dependencies, MkDocs Material API documentation, and 142 Pytest suites enforced with Pylint.",
         hurdle:
-            "Sanitising LLM-generated LaTeX so only genuine mathematics reaches KaTeX, stripping prose, units, and stray text macros from math delimiters.",
+            "Maintaining numerical stability and consistent API contracts across 300 standalone modules — from Runge-Kutta ODE solvers and Miller-Rabin primality to simplex optimization and complex analysis — using only the Python standard library.",
         metrics: [
-            { value: "3", label: "decoupled LLM stages" },
-            { value: "2D / 3D", label: "graph renderers" },
-            { value: "OCR", label: "scanned-PDF fallback" },
+            { value: "300", label: "Python modules" },
+            { value: "11", label: "math domains" },
+            { value: "0", label: "runtime dependencies" },
         ],
-        liveUrl: "https://pdf-to-mindmap.vercel.app",
-        repoUrl: "https://github.com/Arjundevjha/pdf-to-mindmap",
-        repoName: "pdf-to-mindmap",
+        repoUrl: "https://github.com/Arjundevjha/Math-Supreme",
+        repoName: "Math-Supreme",
+        workflowTitle: "Domain coverage",
         workflow: [
             {
-                title: "Ingest the paper",
-                detail: "Upload a paper, textbook, or report. Text and figures are extracted, with OCR handling scanned pages.",
+                title: "Pure & Discrete Mathematics",
+                detail: "Algebra, Number Theory (Miller-Rabin, CRT, extended Euclidean), Combinatorics, Information Theory, and Geometry.",
             },
             {
-                title: "Restructure the argument",
-                detail: "Three decoupled LLM stages rebuild the document into a single-branch focus tree instead of a flat summary.",
+                title: "Analysis & Linear Algebra",
+                detail: "Single and multivariable calculus, ODE solvers (Euler, RK4), complex analysis, matrix decompositions, and linear systems.",
             },
             {
-                title: "Test recall",
-                detail: "On-demand quizzes per node, rendered as either a 2D or 3D graph, so review is active rather than passive.",
+                title: "Numerical & Applied Optimization",
+                detail: "Numerical integration, root-finding, probability and statistics, and operations research algorithms backed by 142 test files.",
             },
         ],
-        tags: ["Research Tooling", "React", "FastAPI", "PyMuPDF", "Tesseract", "Groq", "KaTeX"],
+        tags: ["Python", "Zero Dependencies", "Numerical Methods", "Number Theory", "Linear Algebra", "Pytest", "MkDocs"],
     },
 ]
 
@@ -240,26 +241,41 @@ function SecondaryProjectCard({ project, index }: { project: Project; index: num
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2.5">
-                        <Link
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#EDEDEB] text-[#090B0F] font-semibold text-xs hover:bg-white active:bg-white/90 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 min-h-[40px]"
-                        >
-                            <Play className="w-3 h-3 shrink-0" />
-                            <span>Live Demo</span>
-                            <ArrowUpRight className="w-3 h-3 shrink-0 opacity-70" />
-                        </Link>
+                        {project.liveUrl ? (
+                            <>
+                                <Link
+                                    href={project.liveUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#EDEDEB] text-[#090B0F] font-semibold text-xs hover:bg-white active:bg-white/90 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 min-h-[40px]"
+                                >
+                                    <Play className="w-3 h-3 shrink-0" />
+                                    <span>Live Demo</span>
+                                    <ArrowUpRight className="w-3 h-3 shrink-0 opacity-70" />
+                                </Link>
 
-                        <Link
-                            href={project.repoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-[#141824] hover:bg-[#1A2030] border border-[#1C2230] hover:border-white/20 text-[#EDEDEB] text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 min-h-[40px]"
-                        >
-                            <FolderGit2 className="w-3.5 h-3.5 shrink-0 text-[#949BAC]" />
-                            <span>Source</span>
-                        </Link>
+                                <Link
+                                    href={project.repoUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-[#141824] hover:bg-[#1A2030] border border-[#1C2230] hover:border-white/20 text-[#EDEDEB] text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 min-h-[40px]"
+                                >
+                                    <FolderGit2 className="w-3.5 h-3.5 shrink-0 text-[#949BAC]" />
+                                    <span>Source</span>
+                                </Link>
+                            </>
+                        ) : (
+                            <Link
+                                href={project.repoUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#EDEDEB] text-[#090B0F] font-semibold text-xs hover:bg-white active:bg-white/90 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 min-h-[40px]"
+                            >
+                                <FolderGit2 className="w-3.5 h-3.5 shrink-0" />
+                                <span>View Repository</span>
+                                <ArrowUpRight className="w-3 h-3 shrink-0 opacity-70" />
+                            </Link>
+                        )}
                     </div>
                 </div>
 
@@ -298,7 +314,7 @@ function SecondaryProjectCard({ project, index }: { project: Project; index: num
                     <div className="w-full lg:w-[400px] shrink-0 rounded-xl sm:rounded-2xl border border-[#1C2230] bg-[#121620] p-5 sm:p-6">
                         <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#949BAC] mb-4">
                             <BookOpen className="w-3.5 h-3.5 text-emerald-400" />
-                            <span>Research workflow</span>
+                            <span>{project.workflowTitle ?? "Overview"}</span>
                         </div>
 
                         <ol className="space-y-4">
@@ -366,7 +382,7 @@ export function Projects() {
                         Flagship Systems
                     </h2>
                     <p className="text-sm sm:text-base text-[#949BAC] max-w-2xl">
-                        Three deployed systems. Every card links to a live build you can open and a public source repository.
+                        Three flagship systems — two live web deployments and a zero-dependency Python mathematics library.
                     </p>
                 </div>
 
@@ -434,16 +450,18 @@ export function Projects() {
 
                                 {/* Dual-link actions */}
                                 <div className="flex flex-wrap items-center gap-2.5">
-                                    <Link
-                                        href={featuredProject.liveUrl}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#EDEDEB] text-[#090B0F] font-semibold text-xs hover:bg-white active:bg-white/90 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 min-h-[42px]"
-                                    >
-                                        <Play className="w-3.5 h-3.5 shrink-0" />
-                                        <span>Launch Live 3D Museum</span>
-                                        <ArrowUpRight className="w-3.5 h-3.5 shrink-0 opacity-70" />
-                                    </Link>
+                                    {featuredProject.liveUrl && (
+                                        <Link
+                                            href={featuredProject.liveUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#EDEDEB] text-[#090B0F] font-semibold text-xs hover:bg-white active:bg-white/90 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 min-h-[42px]"
+                                        >
+                                            <Play className="w-3.5 h-3.5 shrink-0" />
+                                            <span>Launch Live 3D Museum</span>
+                                            <ArrowUpRight className="w-3.5 h-3.5 shrink-0 opacity-70" />
+                                        </Link>
+                                    )}
 
                                     <Link
                                         href={featuredProject.repoUrl}
