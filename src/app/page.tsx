@@ -12,10 +12,10 @@ export default function Home() {
     <main className="min-h-screen bg-[#090B0F] text-[#EDEDEB] font-sans antialiased">
       <Navbar />
       <Hero />
-      <Projects />
       <Currently />
-      <Capabilities />
       <Experience />
+      <Projects />
+      <Capabilities />
       <Journey />
       <Footer />
     </main>
