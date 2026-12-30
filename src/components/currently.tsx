@@ -10,8 +10,8 @@ const programmes = [
     },
     {
         title: "DIS Sentinel Programme",
-        meta: "Digital & Intelligence Service · 2026 to present",
-        detail: "Member cohort in cyber defence, CTF operations, and applied security fundamentals.",
+        meta: "Student Cyber Defence Programme · 2026 to present",
+        detail: "Student participant in cyber defence, CTF operations, and applied security fundamentals.",
     },
     {
         title: "Applied Research Focus",
